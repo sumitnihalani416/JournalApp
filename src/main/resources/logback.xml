@@ -1,0 +1,39 @@
+<configuration>
+
+    <appender name="myConsoleAppender" class ="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>
+<!--                    how you want to show the logs-->
+                    %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+                </pattern>
+            </encoder>
+    </appender>
+
+<!--    rolling means changing file to store log after the policy hit -->
+    <appender name="myFileAppender" class ="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>
+<!--    yahan pr jahan log save karane hai vhn ka path-->
+            journalappp.log
+        </file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern> journalappp-%d{yy-MM-dd-HH}.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+
+        </rollingPolicy>
+        <encoder>
+            <pattern>
+                <!--                    how you want to show the logs-->
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg  %n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="myFileAppender"/>
+        <appender-ref ref="myConsoleAppender"/>
+    </root>
+
+
+
+</configuration>
